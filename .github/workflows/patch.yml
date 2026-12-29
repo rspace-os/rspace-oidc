@@ -1,0 +1,57 @@
+name: Daily patch
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  queue: max
+
+env:
+  IMAGE: rspaceos/rspace-oidc
+
+jobs:
+  stay-enabled:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Reset the inactivity timer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow enable patch.yml
+
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      update: ${{ steps.updates.outputs.update }}
+      version: ${{ steps.updates.outputs.version }}
+      minor: ${{ steps.updates.outputs.minor }}
+      date: ${{ steps.updates.outputs.date }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - id: updates
+        shell: bash
+        run: bash .github/scripts/check-updates.sh "$IMAGE:latest" linux/amd64 | tee -a "$GITHUB_OUTPUT"
+
+  publish:
+    needs: check
+    if: needs.check.outputs.update == 'true'
+    uses: ./.github/workflows/build.yml
+    with:
+      ref: v${{ needs.check.outputs.version }}
+      version: ${{ needs.check.outputs.version }}-patch-${{ needs.check.outputs.date }}
+      tags: ${{ needs.check.outputs.version }}-patch-${{ needs.check.outputs.date }} ${{ needs.check.outputs.minor }} latest
+    secrets:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
