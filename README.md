@@ -35,11 +35,7 @@ Images are only published if they pass every test, including a set of attacks. W
  
 ## How it works
  
-```
-Browser --HTTPS--> rspace-oidc --HTTP--> rspace-app (Tomcat)
-                        |
-                        +--HTTPS--> your IdP
-```
+<img width="972" height="788" alt="rspace-oidc" src="https://github.com/user-attachments/assets/f1323903-a756-4ff7-8bcf-d0c8e8744cc2" />
  
 1. A user opens a page in RSpace. If they don't have a login session yet, apache sends them to your IdP.
 2. Once they've logged in, the IdP sends them back to `/openidAuthRedirect`. Apache checks the response and creates a session for them.
