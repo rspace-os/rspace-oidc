@@ -28,6 +28,7 @@ jobs:
         run: gh workflow enable patch.yml
 
   check:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
       update: ${{ steps.updates.outputs.update }}
@@ -52,6 +53,7 @@ jobs:
       ref: v${{ needs.check.outputs.version }}
       version: ${{ needs.check.outputs.version }}-patch-${{ needs.check.outputs.date }}
       tags: ${{ needs.check.outputs.version }}-patch-${{ needs.check.outputs.date }} ${{ needs.check.outputs.minor }} latest
+      environment: dockerhub-patch
     secrets:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
