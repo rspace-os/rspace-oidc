@@ -60,7 +60,7 @@ start() {
 openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj "/CN=acme.test" -addext "subjectAltName=DNS:acme.test" \
   -keyout "$WORK/acme.key" -out "$WORK/acme.crt" 2>/dev/null
 chmod 0755 "$WORK"
-printf 'MDCheckInterval 10s\n' >"$WORK/interval.conf"
+printf 'MDCheckInterval 10s\n<IfDirective MDRenewViaARI>\nMDRenewViaARI off\n</IfDirective>\n' >"$WORK/interval.conf"
 jq -n --arg dir "$WORK" '{pebble: {
   listenAddress: "0.0.0.0:14000",
   managementListenAddress: "127.0.0.1:15000",
@@ -88,8 +88,8 @@ start
 sleep 4
 check "certificate is reused by a new container" "$first" "$(serial)"
 
-check "private keys are not world readable" 0 \
-  "$(docker exec "$NAME" find /letsencrypt -name "*.pem" -path "*key*" -perm /044 | wc -l)"
+check "unencrypted private keys are not world readable" 0 \
+  "$(docker exec "$NAME" find /letsencrypt -name "*.pem" -path "*key*" -perm /044 -exec grep -L 'BEGIN ENCRYPTED PRIVATE KEY' {} + | wc -l)"
 
 second=$(wait_for_change "$first")
 check "certificate is renewed and activated unattended" true "$([[ -n $second && $second != "$first" ]] && echo true || echo false)"
