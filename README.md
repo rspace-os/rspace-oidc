@@ -25,13 +25,11 @@ While this container was designed to be used with RSpace, it could be used for a
  
 ## Why we made our own
  
-We wanted something simple and reliable to put in front of RSpace, and making our own means we can keep it that way.
- 
-It's a single container that you add to the docker compose file you already have. Let's Encrypt is built in, so you don't need another container just for HTTPS. It's only a Dockerfile, a startup script and some tests, so you can read through all of it if you want to know what it's doing.
+We wanted something simple and reliable to put in front of RSpace. It's a single container that you add to the docker compose file you already have. Let's Encrypt is built in, so you don't need another container just for HTTPS. It's only a Dockerfile, a startup script and some tests, so you can read through all of it if you want to know what it's doing.
  
 We also haven't written any login code ourselves, as the login is handled by apache2 and mod_auth_openidc (an apache module for OIDC). If you've missed out a required setting, the container won't start and it will tell you which setting is missing.
  
-Images are only published if they pass every test, including a set of attacks. We also check for Debian security updates every day, and patched images are published automatically.
+Images are only published if they pass every test. We also check for Debian security updates every day, and patched images are published automatically.
  
 ## How it works
  
