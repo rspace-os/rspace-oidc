@@ -268,7 +268,7 @@ The claims don't have any defaults, so you'll need to set each one here and in y
 | `BACKEND_TLS_VERIFY` | `true` | Checks Tomcat's certificate if you're using `https://` or `h2://`. The certificate must match your public hostname |
 | `SERVER_PUBLIC_PATHS` | empty, so every path needs a login | See [Paths that skip the login](#paths-that-skip-the-login) |
 | `PROXY_TIMEOUT` | `300` | How long to wait for RSpace to respond, in seconds |
-| `COOKIE_SAMESITE` | `None` | The `SameSite` value for RSpace's cookies, this can be `None`, `Lax` or `Strict` |
+| `COOKIE_SAMESITE` | `Lax` | The `SameSite` value for RSpace's cookies, this can be `None`, `Lax` or `Strict` |
  
 ### Secrets from files
  
