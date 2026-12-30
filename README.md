@@ -94,6 +94,7 @@ Paste this into the docker-compose.yaml file in your rspace-docker folder, under
         OIDC_PROVIDER_METADATA_URL: https://idp.example.org/.well-known/openid-configuration
         OIDC_CLIENT_ID: 'your-client-id'
         OIDC_CLIENT_SECRET: 'your-client-secret'
+        OIDC_CRYPTO_PASSPHRASE: 'enter-a-random-generated-32-char-passphrase-here'
         OIDC_SCOPE: openid email profile
  
         OIDC_USERNAME: preferred_username
@@ -422,7 +423,7 @@ docker logs rspace-oidc
 | RSpace refuses the login, or usernames start with `null` | `usernameClaim` doesn't match `OIDC_USERNAME`. Compare it with the headers listed in `docker logs rspace-oidc` |
 | `docker ps` says the container is healthy, but you can't login | The health check only looks at apache, it doesn't check your IdP or RSpace |
  
-You can see the apache config that was made from your settings with the command below. Be careful where you paste the output, as it will have your client secret in it.
+You can see the apache config that was made from your settings with the command below. Be careful where you paste the output, as it will have your client  in it.
  
 ```
 docker exec rspace-oidc cat /etc/apache2/sites-enabled/server-oidc.conf
@@ -449,7 +450,7 @@ test/letsencrypt.sh rspace-oidc:test
  
 ### GitHub Actions
  
-There are three workflows that build the image. They all run the full set of tests, and nothing gets published unless every test passes. You'll need to have `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` setup as repository secrets.
+There are three workflows that build the image. They all run the full set of tests, and nothing gets published unless every test passes.
  
 | Workflow | When it runs | What it publishes |
 |---|---|---|
