@@ -174,7 +174,7 @@ check "every login cookie is locked to this host" 0 \
   "$(request -D - -o /dev/null -c "$WORK/state" "$BASE/workspace" | tr -d '\r' | grep -i '^set-cookie:' | grep -cvE '^set-cookie: __Host-[^;]+; Path=/; (.*; )?Secure; HttpOnly' || true)"
 
 cookie=$(request -D - -o /dev/null "$BASE/public/x" | tr -d '\r' | grep -i '^set-cookie: JSESSIONID')
-check "backend cookie attributes" "JSESSIONID=abc; Path=/; HttpOnly; Secure; SameSite=None" "${cookie#*: }"
+check "backend cookie attributes" "JSESSIONID=abc; Path=/; HttpOnly; Secure; SameSite=Lax" "${cookie#*: }"
 check "backend redirects are rewritten to https" "$BASE/workspace" "$(location "$BASE/public/redirect")"
 
 docker kill -s USR1 "$NAME" >/dev/null
