@@ -126,7 +126,7 @@ SERVER_BACKEND_URL=${SERVER_BACKEND_URL%/}
 : "${LETSENCRYPT_DIRECTORY_URL:=https://acme-v02.api.letsencrypt.org/directory}"
 : "${BACKEND_TLS_VERIFY:=true}"
 : "${PROXY_TIMEOUT:=300}"
-: "${COOKIE_SAMESITE:=None}"
+: "${COOKIE_SAMESITE:=Lax}"
 
 if [[ -z ${OIDC_CRYPTO_PASSPHRASE:-} ]]; then
   OIDC_CRYPTO_PASSPHRASE=$(openssl rand -hex 32)
