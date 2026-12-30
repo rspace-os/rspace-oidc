@@ -475,9 +475,7 @@ If you've only changed documentation, tests or `.github`, then a release won't b
 **Daily patches**
  
 This checks the published image for any Debian package updates. If there aren't any, then nothing is built or published. If there are, it rebuilds the last release with the updates, so any changes that haven't been released yet won't end up in it.
- 
-GitHub turns off scheduled workflows on public repos after 60 days of no activity. To get around this, the daily patch workflow re-enables itself each time it runs, so patches should carry on even if nobody has touched the code. GitHub doesn't guarantee that this will always work though, so check the Actions tab every now and then. If it's been turned off, you can turn it back on from there.
- 
+  
 #### Which tag to use
  
 | Tag | Gets daily patches | Gets new releases |
