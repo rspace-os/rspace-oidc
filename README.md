@@ -381,7 +381,6 @@ Paths that skip the login never get any `OIDC_*` headers, and the access token i
 | `X-Content-Type-Options` | Set to `nosniff` |
 | `Permissions-Policy` | Set to `usb=()` |
 | `Referrer-Policy` | Set to `strict-origin-when-cross-origin` |
-| `Set-Cookie` from RSpace | `Secure` and `SameSite` are set |
 | `Location` from RSpace | `http://` addresses are changed to `https://` |
  
 The first four will replace whatever RSpace sends.
@@ -398,7 +397,6 @@ If you want your users to be logged out of the IdP as well, set `OIDC_IDP_LOGOUT
  
 Some other things to be aware of:
  
-- `COOKIE_SAMESITE` is set to `None` so that RSpace works when it's embedded inside other sites, but this also means its cookies get sent on cross-site requests. If you don't embed RSpace anywhere, use `Lax`.
 - Servers that update every night will run whatever we publish to Docker Hub. You can pin your compose file to a specific version/tag if you wish to review a release and its contents before it runs on your server.
 - The apache config that gets generated has your client secret in it. Only root inside the container can read it.
 - The access logs have usernames and IP addresses in them. They don't include query strings, as those can have login codes in them.
