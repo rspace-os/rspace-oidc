@@ -86,7 +86,7 @@ Paste this into the docker-compose.yaml file in your rspace-docker folder, under
         TZ: Europe/London
         SERVER_URL: https://rspace.example.org
         SERVER_BACKEND_URL: http://rspace-app:8080
-        SERVER_PUBLIC_PATHS: 'public|ui|api|styles|scripts|resources|images|wopi|monitoring|ssoinfo|logout'
+        SERVER_PUBLIC_PATHS: 'public|ui|api|styles|scripts|resources|images|wopi|ssoinfo|logout'
         SERVER_LOGOUT_PATH: /public/ssologout
  
         LETSENCRYPT_EMAIL: admin@example.org
@@ -348,7 +348,7 @@ docker kill -s USR1 rspace-oidc
 `SERVER_PUBLIC_PATHS` is a list of the paths that can be reached without going through the OIDC login. You only need the first part of each path, and they're separated by a `|`. For RSpace, you should use:
  
 ```
-public|ui|api|styles|scripts|resources|images|wopi|monitoring|ssoinfo|logout
+public|ui|api|styles|scripts|resources|images|wopi|ssoinfo|logout
 ```
  
 RSpace still does its own checks on these paths, so for example you'll still need an API key to use the API. You should not edit these manually. The RSpace team might add a new path if the path needs updated.
